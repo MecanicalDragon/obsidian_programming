@@ -25,6 +25,7 @@ Modern CPUs are able to reorder instructions if they don’t depend on each othe
 - All the thread code HB thread variables nulling.
 - Thread code HB `join()` operation. Thread code HB `isAlive() == false`.
 - `Thread.interrupt()` HB thread stopping fact revealing.
+- Actions in a thread prior to the submission of a `Runnable` or `Callable` task to an `ExecutorService` [_happen-before_](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html#MemoryVisibility) any actions taken by that task, which in turn _happen-before_ the result is retrieved via `Future.get()`.
 
 **Objects**
 - Static initialization block HB any object instance actions.

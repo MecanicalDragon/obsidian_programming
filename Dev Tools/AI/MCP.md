@@ -1,6 +1,6 @@
 ## Participants
 
-MCP follows a client-server architecture where an MCP host — an AI application like [Claude Code](https://www.anthropic.com/claude-code) or [Claude Desktop](https://www.claude.ai/download) — establishes connections to one or more MCP servers. The MCP host accomplishes this by creating one MCP client for each MCP server. Each MCP client maintains a dedicated connection with its corresponding MCP server.Local MCP servers that use the STDIO transport typically serve a single MCP client, whereas remote MCP servers that use the Streamable HTTP transport will typically serve many MCP clients.The key participants in the MCP architecture are:
+MCP follows a client-server architecture where an MCP host — an AI application like [Claude Code](https://www.anthropic.com/claude-code) — establishes connections to one or more MCP servers. The MCP host accomplishes this by creating one MCP client for each MCP server. The key participants in the MCP architecture are:
 
 - **MCP Host**: The AI application that coordinates and manages one or multiple MCP clients
 - **MCP Client**: A component that maintains a connection to an MCP server and obtains context from an MCP server for the MCP host to use. Understanding the distinction is important: the _host_ is the application users interact with, while _clients_ are the protocol-level components that enable server connections.
@@ -20,7 +20,7 @@ MCP supports real-time notifications that enable servers to inform clients about
 
 ## Primitives
 
-MCP primitives are the most important concept within MCP. They define what clients and servers can offer each other. These primitives specify the types of contextual information that can be shared with AI applications and the range of actions that can be performed.MCP defines three core primitives that _servers_ can expose:
+MCP primitives are the most important concept within MCP. They define what clients and servers can offer each other. These primitives specify the types of contextual information that can be shared with AI applications and the range of actions that can be performed. MCP defines three core primitives that _servers_ can expose:
 
 - **Tools**: Executable functions that AI applications can invoke to perform actions (e.g., file operations, API calls, database queries). Search flights, Send messages, Create calendar events... Model controls it.
 - **Resources**: Data sources that provide contextual information to AI applications (e.g., file contents, database records, API responses). Retrieve documents, Access knowledge bases, Read calendars... Application controls it.

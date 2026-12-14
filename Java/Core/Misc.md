@@ -23,3 +23,9 @@
 
 ---
 **Compact Strings**. Before JDK 9 Strings were encoded in UTF-16 and were char arrays within. Since JDK 9 they can be just byte arrays if there are no UTF-16 symbols contained in the String.
+
+---
+`System.currentTimeMillis()` привязывается к часам сервера, что может давать сбои при переводе часов на сервере.
+`System.nanoTime()` - *монотонное время*, и считается от какой-то точки отсчета (старт JVM), поэтому ей подобные проблемы не свойственны.
+
+---
